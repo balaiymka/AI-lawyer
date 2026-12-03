@@ -21,21 +21,21 @@ export function TabBar({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
     <nav
       aria-label="mobile"
-      className="glass fixed inset-x-3 bottom-3 z-30 flex justify-between rounded-[26px] px-2 py-2 shadow-lg md:hidden"
+      className="glass fixed inset-x-2 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex justify-between rounded-[26px] px-0.5 py-1.5 shadow-lg md:hidden"
     >
       {items.map(({ icon: Icon, label, active, href }) => (
         <Link
           key={label}
           href={href}
           aria-current={active ? "page" : undefined}
-          className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl py-1.5 text-[10.5px] ${
+          className={`press flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1 text-[10px] leading-[1.15] ${
             active ? "text-fg" : "text-muted"
           }`}
         >
-          <span className={`grid size-8 place-items-center rounded-full ${active ? "bg-accent text-accent-fg" : ""}`}>
+          <span className={`grid size-8 shrink-0 place-items-center rounded-full transition-colors duration-200 ${active ? "bg-accent text-accent-fg" : ""}`}>
             <Icon className="size-[18px]" aria-hidden />
           </span>
-          <span className="w-full truncate text-center">{label}</span>
+          <span className="line-clamp-2 w-full break-words text-center tracking-[-0.02em] [hyphens:auto]">{label}</span>
         </Link>
       ))}
     </nav>

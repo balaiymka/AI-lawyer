@@ -39,12 +39,13 @@ export type Answer = {
   verdict_text?: string;
   summary: string;
   legal_answer?: string;
+  question_answers?: { question: string; answer: string; citations: string[] }[];
   assumptions: string[];
   legal_basis: LegalBasis[];
   responsibility: { party: string; liability_type: "civil" | "administrative" | "none" | "unclear"; reason: string; citations: string[] }[];
   assessment: { position: "strong" | "moderate" | "weak" | "unclear"; reasoning: string; risks: string[] };
   action_plan: { step: string; who: string; where: string; evidence: string[]; deadline: string; citations: string[] }[];
-  calculations?: { item: string; rule: string; result: string; citations: string[] }[];
+  calculations?: { item: string; basis?: string; rule: string; result: string; citations: string[] }[];
   drafts?: { title: string; text: string }[];
   attention?: { point: string; why: string; citations: string[] }[];
   documents: string[];
@@ -59,6 +60,8 @@ export type Analysis = {
   sub_questions: { question: string; kind: "legal" | "calculation" | "drafting" }[];
   fact_check: { verdict: "ok" | "fix" | "error"; issues: { claim: string; problem: string; correction: string }[]; revised: boolean;
     rounds?: { verdict: string; issues: number }[] } | null;
+  user_questions?: number; // сколько явных вопросов в сообщении (нумерованный список / «?»)
+  answered_questions?: number; // сколько из них получили полный ответ по существу (не больше user_questions)
 };
 
 export type Verification = { removed_citations: string[]; replaced_quotes: number; unverified_refs: string[]; needs_review: boolean };

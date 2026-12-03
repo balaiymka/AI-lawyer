@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { CalculatorTabs } from "@/components/calculators/CalculatorTabs";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
 export default async function CalculatorsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -10,10 +11,7 @@ export default async function CalculatorsPage({ params }: { params: Promise<{ lo
   const t = getDictionary(locale);
   return (
     <div className="space-y-6 pt-4">
-      <header>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t.calc.title}</h1>
-        <p className="mt-2 text-muted">{t.calc.subtitle}</p>
-      </header>
+      <PageHeader eyebrow={t.brandSub} title={t.calc.title} subtitle={t.calc.subtitle} />
       <Suspense>
         <CalculatorTabs t={t} locale={locale} />
       </Suspense>

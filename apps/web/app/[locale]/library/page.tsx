@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { PageHeader } from "@/components/layout/PageHeader";
 import { LawReader } from "@/components/library/LawReader";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
@@ -10,10 +11,7 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
   const t = getDictionary(locale);
   return (
     <div className="space-y-6 pt-4">
-      <header>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t.lib.title}</h1>
-        <p className="mt-2 text-muted">{t.lib.subtitle}</p>
-      </header>
+      <PageHeader eyebrow={t.brandSub} title={t.lib.title} subtitle={t.lib.subtitle} />
       <Suspense>
         <LawReader t={t} locale={locale} />
       </Suspense>

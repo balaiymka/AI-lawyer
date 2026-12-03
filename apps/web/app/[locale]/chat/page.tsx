@@ -19,7 +19,7 @@ export default async function ChatPage({
   const t = getDictionary(locale);
   const validCase = caseId && /^[0-9a-f-]{36}$/.test(caseId) ? caseId : undefined;
   return (
-    <ChatView t={t} initialQ={validCase ? undefined : q} initialCase={validCase}
+    <ChatView key={validCase ?? "new"} t={t} initialQ={validCase ? undefined : q} initialCase={validCase}
       role={role && ROLES.includes(role) ? (role as Role) : undefined} />
   );
 }

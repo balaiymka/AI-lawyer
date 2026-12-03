@@ -25,7 +25,7 @@ export function RouteTicket({ t, locale }: { t: Dictionary; locale: string }) {
 
         <div className="mt-6 flex items-center gap-3">
           <div className="min-w-0">
-            <p className="truncate text-2xl font-semibold tracking-tight">{r.from}</p>
+            <p className="truncate text-xl font-semibold tracking-tight sm:text-2xl">{r.from}</p>
             <p className="truncate text-xs text-muted">{r.fromCaption}</p>
           </div>
           <div className="relative flex flex-1 items-center" aria-hidden>
@@ -38,7 +38,7 @@ export function RouteTicket({ t, locale }: { t: Dictionary; locale: string }) {
             <Send className="ml-1 size-3.5 text-warm" />
           </div>
           <div className="min-w-0 text-right">
-            <p className="truncate text-2xl font-semibold tracking-tight">{r.to}</p>
+            <p className="truncate text-xl font-semibold tracking-tight sm:text-2xl">{r.to}</p>
             <p className="truncate text-xs text-muted">{r.toCaption}</p>
           </div>
         </div>

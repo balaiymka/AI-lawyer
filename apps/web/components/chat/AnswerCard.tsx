@@ -10,6 +10,7 @@ import {
   ExternalLink,
   FileText,
   Calculator,
+  Check,
   Copy,
   Gavel,
   ListChecks,
@@ -20,7 +21,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { fill, fmtDate } from "@/lib/api";
 import type { Analysis, Answer, Edition, Source, Verification } from "@/lib/chat";
@@ -44,9 +45,9 @@ const POSITION_COLOR = {
 
 function Section({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
-    <section className="space-y-2.5">
-      <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-warm">
-        {icon}
+    <section className="space-y-3">
+      <h3 className="flex items-center gap-2 text-[13px] font-semibold tracking-tight text-fg">
+        <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-warm/15 text-warm" aria-hidden>{icon}</span>
         {title}
       </h3>
       {children}
@@ -63,7 +64,7 @@ export function CitationChip({ source, onClick, fallback }: { source?: Source; o
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1 rounded-full border border-success/40 bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success transition hover:bg-success/20"
+      className="press inline-flex items-center gap-1 rounded-full border border-success/40 bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success hover:bg-success/20"
     >
       <BadgeCheck className="size-3" aria-hidden />
       {label}
@@ -105,9 +106,15 @@ export function AnswerCard({
   const byId = new Map(sources.map((s) => [s.chunk_id, s]));
   const { locale } = useParams<{ locale: string }>();
   const pos = answer.assessment.position;
+  const [copied, setCopied] = useState<number | null>(null);
+  useEffect(() => {
+    if (copied === null) return;
+    const id = setTimeout(() => setCopied(null), 1800);
+    return () => clearTimeout(id);
+  }, [copied]);
 
   return (
-    <div className="space-y-5">
+    <div className="reveal space-y-6 [overflow-wrap:anywhere]">
       {(mode === "demo" || notice) && (
         <p className="flex items-start gap-2 rounded-2xl border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning">
           <AlertTriangle className="mt-px size-3.5 shrink-0" aria-hidden />
@@ -120,7 +127,7 @@ export function AnswerCard({
           <p className="font-[family-name:var(--font-unbounded)] text-lg font-semibold" style={{ color: VERDICT_COLOR[answer.verdict] }}>
             {t.verdicts[answer.verdict]}
           </p>
-          <p className="mt-1 text-[15px] leading-relaxed">{answer.verdict_text}</p>
+          <p className="mt-1 max-w-[68ch] text-[15px] leading-relaxed">{answer.verdict_text}</p>
         </div>
       )}
 
@@ -139,8 +146,8 @@ export function AnswerCard({
         {answer.not_found && (
           <span className="mb-2 inline-flex rounded-full bg-surface px-2.5 py-1 text-[11px] font-medium text-muted">{t.notFound}</span>
         )}
-        <p className="text-[15px] leading-relaxed">{answer.summary}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <p className="max-w-[68ch] text-[15px] leading-relaxed">{answer.summary}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
           {mode === "llm" && (
             <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ color: POSITION_COLOR[pos], background: `color-mix(in srgb, ${POSITION_COLOR[pos]} 14%, transparent)` }}>
               {t.positions[pos]}
@@ -157,17 +164,42 @@ export function AnswerCard({
               {analysis.fact_check.revised ? t.factFixed : t.factChecked}
             </span>
           )}
-          {analysis && analysis.sub_questions.length > 1 && (
+          {analysis && (analysis.user_questions ?? 0) > 1 ? (
+            <span className={clsx("rounded-full border px-2.5 py-0.5 text-[11px] font-medium tabular", (analysis.answered_questions ?? 0) < analysis.user_questions! ? "border-warning/40 bg-warning/10 text-warning" : "border-line bg-surface text-muted")}>
+              {fill(t.subQuestionsOf, { n: String(Math.min(analysis.answered_questions ?? 0, analysis.user_questions!)), m: String(analysis.user_questions) })}
+            </span>
+          ) : analysis && analysis.sub_questions.length > 1 && (
             <span className="text-[11px] text-muted">{t.subQuestions}: {analysis.sub_questions.length}</span>
           )}
         </div>
       </div>
 
+      {(answer.question_answers ?? []).length > 1 && (
+        <Section icon={<ListChecks className="size-3.5" />} title={t.questionAnswers}>
+          <ol className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+            {answer.question_answers!.map((q, i) => (
+              <li key={i} className="flex gap-3 p-4 text-sm">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-[11px] font-semibold tabular">{i + 1}</span>
+                <div className="min-w-0 flex-1">
+                <p className="font-medium leading-snug">{q.question}</p>
+                <p className="mt-1 whitespace-pre-line leading-relaxed text-fg/85">{q.answer}</p>
+                {q.citations.length > 0 && (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {q.citations.map((c) => <CitationChip key={c} source={byId.get(c)} onClick={() => onFocusSource(c)} />)}
+                  </div>
+                )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
+
       {answer.legal_answer && (
-        <details className="group rounded-2xl border border-line bg-surface p-4">
+        <details className="smooth group rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-electric/40">
           <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold">
             <span className="flex items-center gap-2"><Gavel className="size-4 text-electric" aria-hidden />{t.legal}</span>
-            <ChevronDown className="size-4 transition group-open:rotate-180" aria-hidden />
+            <ChevronDown className="size-4 text-muted transition-transform duration-300 ease-[var(--ease-out)] group-open:rotate-180" aria-hidden />
           </summary>
           <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-fg/90">{answer.legal_answer}</p>
         </details>
@@ -177,9 +209,9 @@ export function AnswerCard({
         <Section icon={<AlertTriangle className="size-3.5" />} title={t.attention}>
           <ul className="space-y-2">
             {answer.attention!.map((a, i) => (
-              <li key={i} className="rounded-2xl border border-warning/40 bg-warning/10 p-4 text-sm">
+              <li key={i} className="relative rounded-r-2xl border-l-2 border-warning bg-warning/[0.07] py-3 pl-4 pr-4 text-sm">
                 <p className="font-medium">{a.point}</p>
-                <p className="mt-1 text-fg/80">{a.why}</p>
+                {a.why && <p className="mt-1 text-fg/80">{a.why}</p>}
                 {a.citations.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {a.citations.map((c) => <CitationChip key={c} source={byId.get(c)} onClick={() => onFocusSource(c)} />)}
@@ -197,6 +229,7 @@ export function AnswerCard({
             {answer.calculations!.map((x, i) => (
               <li key={i} className="rounded-2xl border border-line bg-surface p-4 text-sm">
                 <p className="font-medium">{x.item}</p>
+                {x.basis && <p className="mt-1 text-xs text-fg/80"><span className="font-medium">{t.calcBasis}:</span> {x.basis}</p>}
                 <p className="mt-1 text-muted">{x.rule}</p>
                 <p className="mt-2 whitespace-pre-line font-medium text-fg">{x.result}</p>
                 {x.citations.length > 0 && (
@@ -216,9 +249,11 @@ export function AnswerCard({
             <div key={i} className="rounded-2xl border border-line bg-surface p-4">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-sm font-medium">{d.title}</p>
-                <button type="button" onClick={() => void navigator.clipboard?.writeText(d.text)}
-                  className="inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-[11px] text-muted hover:text-fg">
-                  <Copy className="size-3" aria-hidden />{t.copy}
+                <button type="button" onClick={() => void navigator.clipboard?.writeText(d.text).then(() => setCopied(i))}
+                  className={clsx("press inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px]",
+                    copied === i ? "border-success/40 text-success" : "border-line text-muted hover:text-fg")}>
+                  {copied === i ? <Check key="ok" className="pop size-3" aria-hidden /> : <Copy className="size-3" aria-hidden />}
+                  <span aria-live="polite">{copied === i ? t.copied : t.copy}</span>
                 </button>
               </div>
               <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-fg/90">{d.text}</p>
@@ -276,11 +311,17 @@ export function AnswerCard({
         <Section icon={<Gavel className="size-3.5" />} title={t.assessment}>
           <p className="text-sm leading-relaxed">{answer.assessment.reasoning}</p>
           {answer.assessment.risks.length > 0 && (
-            <ul className="space-y-1 text-sm text-muted">
-              {answer.assessment.risks.map((r) => (
-                <li key={r} className="flex gap-2"><span className="text-danger">•</span>{r}</li>
-              ))}
-            </ul>
+            <div className="rounded-2xl border border-danger/25 bg-danger/[0.06] p-4">
+              <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-danger">
+                <AlertTriangle className="size-3.5" aria-hidden />
+                {t.risks}
+              </p>
+              <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-fg/90">
+                {answer.assessment.risks.map((r) => (
+                  <li key={r} className="flex gap-2.5"><span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-danger" />{r}</li>
+                ))}
+              </ul>
+            </div>
           )}
         </Section>
       )}
@@ -315,12 +356,11 @@ export function AnswerCard({
         <Section icon={<FileText className="size-3.5" />} title={t.documents}>
           <div className="flex flex-wrap gap-2">
             {answer.documents.map((d) => (
-              <span key={d} className="inline-flex items-center overflow-hidden rounded-full border border-line bg-surface text-xs font-medium">
+              <span key={d} className="inline-flex max-w-full items-center overflow-hidden rounded-[18px] border border-line bg-surface text-xs font-medium">
                 {onStartDoc ? (
-                  <button type="button" onClick={() => onStartDoc(d)} className="inline-flex items-center gap-1.5 px-3 py-1.5 transition hover:bg-warm/10">
-                    <FileText className="size-3.5 text-warm" aria-hidden />
-                    {t.templates[d as keyof T["templates"]] ?? d}
-                    <span className="text-warm">· {t.doc.start}</span>
+                  <button type="button" onClick={() => onStartDoc(d)} className="press inline-flex items-center gap-1.5 px-3 py-1.5 text-left hover:bg-warm/10">
+                    <FileText className="size-3.5 shrink-0 text-warm" aria-hidden />
+                    <span>{t.templates[d as keyof T["templates"]] ?? d} <span className="whitespace-nowrap text-warm">· {t.doc.start}</span></span>
                   </button>
                 ) : (
                   <Link href={`/${locale}/documents/${d}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 transition hover:bg-warm/10">
@@ -343,7 +383,7 @@ export function AnswerCard({
           <div className="flex flex-wrap gap-2">
             {answer.clarifying_questions.map((q) => (
               <button key={q} type="button" onClick={() => (onReply ? onReply(q) : onAsk(q))}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-left text-xs transition hover:border-warm/60">
+                className="press inline-flex items-center gap-1.5 rounded-[18px] border border-line px-3 py-2 text-left text-xs hover:border-warm/60 hover:bg-warm/5">
                 <Reply className="size-3.5 shrink-0 text-warm" aria-hidden />
                 {q}
               </button>

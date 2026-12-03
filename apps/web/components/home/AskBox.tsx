@@ -79,7 +79,7 @@ export function AskBox({ t }: { t: Dictionary }) {
               aria-checked={role === r}
               onClick={() => setRole(r)}
               className={clsx(
-                "whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium transition",
+                "press whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-medium",
                 role === r ? "bg-accent text-accent-fg shadow-sm" : "text-muted hover:text-fg",
               )}
             >
@@ -130,7 +130,7 @@ export function AskBox({ t }: { t: Dictionary }) {
           <button
             type="submit"
             disabled={text.trim().length < 2}
-            className="flex shrink-0 items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            className="press flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <span className="hidden sm:inline">{t.hero.ask}</span>
             <ArrowUp className="size-4" aria-hidden />
@@ -144,7 +144,7 @@ export function AskBox({ t }: { t: Dictionary }) {
             key={c}
             type="button"
             onClick={() => setText(c)}
-            className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs text-muted transition hover:border-warm/60 hover:text-fg"
+            className="press shrink-0 rounded-full border border-line px-3 py-1.5 text-xs text-muted hover:border-warm/60 hover:text-fg"
           >
             {c}
           </button>

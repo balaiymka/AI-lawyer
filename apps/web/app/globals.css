@@ -3,67 +3,69 @@
 /* Тёмная тема переключается классом .dark на <html> (next-themes). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ===== Токены дизайна (docs/03-design-system.md) ===== */
-:root {
-  /* Светлая — «жемчужное стекло»: перламутр, ледяной голубой, электрический синий */
-  --bg: #eef2fb;
-  --surface: rgb(255 255 255 / 0.62);
-  --surface-2: rgb(255 255 255 / 0.86);
-  --border: rgb(11 22 64 / 0.1);
-  --text: #0b1640;
-  --text-muted: #55628c;
-  --accent: #0b1640;
-  --accent-fg: #f5f7ff;
-  --accent-soft: #dfe8ff;
-  --electric: #2f6bff;
-  --lavender: #7c5cff;
-  --warm: #d9792b;
-  --success: #1f8a52;
-  --warning: #a8620c;
-  --danger: #c8453b;
-  --blob-1: #8fb0ff;
-  --blob-2: #c9bcff;
-  --blob-3: #ffd3a6;
-  --blob-opacity: 0.5;
-  --grain-opacity: 0.05;
-  --hero-from: #1e3ca8;
-  --hero-mid: #0d1b52;
-  --hero-to: #070b1f;
-  --shadow: 0 30px 70px -36px rgb(11 22 64 / 0.45);
+/* ===== Токены: Cinematic Futuristic LegalTech =====
+   Midnight Navy #080F1E · Graphite #141B26 · Pearl White #F7F8FA · Ice Blue #A8D5FF · Chrome Silver #C4CDD8
+   Цвета статусов (успех / внимание / риск) приглушены и живут только там, где несут смысл. */
+:root,
+.scope-light {
+  --bg: #f7f8fa;
+  --bg-deep: #eceff4;
+  --surface: rgb(255 255 255 / 0.78);
+  --surface-2: #ffffff;
+  --border: rgb(8 15 30 / 0.1);
+  --text: #080f1e;
+  --text-muted: #4f5b6d;
+  --accent: #080f1e;
+  --accent-fg: #f7f8fa;
+  --accent-soft: #e2edf8;
+  --electric: #2c6aa8;
+  --lavender: #8a96a6;
+  --warm: #2c6aa8;
+  --chrome: #8a96a6;
+  --ice: #2c6aa8;
+  --success: #1f7a4d;
+  --warning: #96580b;
+  --danger: #b3382f;
+  --shadow: 0 24px 60px -32px rgb(8 15 30 / 0.35);
+  --ring: #2c6aa8;
   color-scheme: light;
 }
 
-.dark {
-  /* Тёмная — «полночь»: глубокий синий, ледяные акценты, янтарные огни окон */
-  --bg: #060a1d;
-  --surface: rgb(255 255 255 / 0.065);
-  --surface-2: rgb(255 255 255 / 0.1);
-  --border: rgb(255 255 255 / 0.13);
-  --text: #f5f7ff;
-  --text-muted: #9fb0dc;
-  --accent: #cfe0ff;
-  --accent-fg: #0b1640;
-  --accent-soft: rgb(47 107 255 / 0.22);
-  --electric: #2f6bff;
-  --lavender: #b9a8ff;
-  --warm: #ffb86b;
-  --success: #9fe3b8;
-  --warning: #ffcf9a;
-  --danger: #ff8f86;
-  --blob-1: #2f6bff;
-  --blob-2: #7c5cff;
-  --blob-3: #ffb86b;
-  --blob-opacity: 0.3;
-  --grain-opacity: 0.045;
-  --hero-from: #1e3ca8;
-  --hero-mid: #0d1b52;
-  --hero-to: #070b1f;
-  --shadow: 0 30px 70px -30px rgb(0 0 0 / 0.85);
+.dark,
+.scope-dark {
+  --bg: #080f1e;
+  --bg-deep: #050a15;
+  --surface: rgb(20 27 38 / 0.72);
+  --surface-2: #1a2330;
+  --border: rgb(196 205 216 / 0.12);
+  --text: #f7f8fa;
+  --text-muted: #9aa7b8;
+  --accent: #a8d5ff;
+  --accent-fg: #080f1e;
+  --accent-soft: rgb(168 213 255 / 0.13);
+  --electric: #a8d5ff;
+  --lavender: #c4cdd8;
+  --warm: #a8d5ff;
+  --chrome: #c4cdd8;
+  --ice: #a8d5ff;
+  --success: #8fd6ad;
+  --warning: #e8bb73;
+  --danger: #ff9a8f;
+  --shadow: 0 30px 70px -34px rgb(0 0 0 / 0.9);
+  --ring: #a8d5ff;
   color-scheme: dark;
+}
+
+/* Секции главной задают свою тему независимо от переключателя */
+.scope-light,
+.scope-dark {
+  background: var(--bg);
+  color: var(--text);
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--border);
@@ -75,12 +77,28 @@
   --color-warm: var(--warm);
   --color-electric: var(--electric);
   --color-lavender: var(--lavender);
+  --color-chrome: var(--chrome);
+  --color-ice: var(--ice);
+  --color-navy: #080f1e;
+  --color-graphite: #141b26;
+  --color-pearl: #f7f8fa;
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-unbounded), var(--font-inter), sans-serif;
-  --radius-card: 28px;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --radius-card: 24px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Старые имена шрифтов в компонентах указывают на новую пару */
+:root {
+  --font-unbounded: var(--font-onest);
+  --font-inter: var(--font-onest);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  interpolate-size: allow-keywords;
 }
 
 html,
@@ -92,77 +110,47 @@ body {
 body {
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
 }
 
-/* Стеклянная карточка: в светлой теме — blur, в тёмной — плотный графит */
+::selection {
+  background: rgb(168 213 255 / 0.35);
+}
+
+/* Типографика: трекинг зависит от размера — крупное плотнее, мелкое свободнее */
+h1 {
+  font-family: var(--font-onest), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+h2 {
+  letter-spacing: -0.02em;
+}
+.serif-i {
+  font-family: var(--font-cormorant), serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Панель-материал: графит в тёмной теме, жемчуг в светлой */
 .glass {
   background: var(--surface);
   border: 1px solid var(--border);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
 }
 
-/* ===== Живой фон: размытые «облака» + зерно ===== */
-.aurora {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-.aurora span {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(80px);
-  opacity: var(--blob-opacity);
-  will-change: transform;
-}
-.aurora span:nth-child(1) {
-  width: 46vmax; height: 46vmax; top: -18vmax; right: -10vmax;
-  background: var(--blob-1);
-  animation: drift-1 26s ease-in-out infinite alternate;
-}
-.aurora span:nth-child(2) {
-  width: 38vmax; height: 38vmax; bottom: -16vmax; left: -12vmax;
-  background: var(--blob-2);
-  animation: drift-2 32s ease-in-out infinite alternate;
-}
-.aurora span:nth-child(3) {
-  width: 28vmax; height: 28vmax; top: 30%; left: 35%;
-  background: var(--blob-3);
-  opacity: calc(var(--blob-opacity) * 0.7);
-  animation: drift-3 40s ease-in-out infinite alternate;
-}
-.aurora::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@keyframes drift-1 { to { transform: translate(-12vmax, 10vmax) scale(1.15); } }
-@keyframes drift-2 { to { transform: translate(14vmax, -8vmax) scale(0.9); } }
-@keyframes drift-3 { to { transform: translate(-10vmax, -12vmax) scale(1.25); } }
-
-/* Градиентный текст для акцентного слова в заголовке */
-.text-gradient {
-  background: linear-gradient(100deg, #bfd7ff 0%, var(--electric) 45%, var(--lavender) 75%, #bfd7ff 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 8s linear infinite;
-}
-@keyframes shimmer { to { background-position: 200% center; } }
-
-/* Вращающаяся градиентная рамка (поле вопроса) */
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
+/* Тонкая «хромовая» кромка поля ввода — без вращения, только свет при фокусе */
 .glow-border {
-  /* position задаётся утилитой (relative / sticky) у элемента */
   isolation: isolate;
 }
 .glow-border::before {
@@ -172,13 +160,16 @@ body {
   z-index: -1;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from var(--angle), transparent 0 55%, var(--electric) 70%, var(--lavender) 85%, transparent 100%);
+  background: linear-gradient(140deg, rgb(196 205 216 / 0.55), transparent 35%, transparent 65%, rgb(168 213 255 / 0.5));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: spin 6s linear infinite;
+  opacity: 0.7;
+  transition: opacity 300ms ease;
 }
-@keyframes spin { to { --angle: 360deg; } }
+.glow-border:focus-within::before {
+  opacity: 1;
+}
 
 /* Бегущая строка */
 .marquee {
@@ -187,10 +178,15 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 50s linear infinite;
+  animation: marquee 60s linear infinite;
 }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
 
 /* Посадочный талон: вырезы по бокам на линии отрыва */
 .ticket {
@@ -204,7 +200,7 @@ body {
     radial-gradient(circle var(--notch) at 100% var(--cut), transparent 98%, #000) right / 51% 100% no-repeat;
 }
 
-/* Подсветка под курсором (координаты задаёт Spotlight.tsx) */
+/* Мягкое свечение под курсором (координаты задаёт Spotlight.tsx) */
 .spotlight {
   position: relative;
   overflow: hidden;
@@ -216,18 +212,20 @@ body {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--tint, var(--warm)) 22%, transparent), transparent 70%);
+  transition: opacity 0.4s ease;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgb(168 213 255 / 0.14), transparent 70%);
 }
-.spotlight:hover::after { opacity: 1; }
+.spotlight:hover::after {
+  opacity: 1;
+}
 
 /* Появление при загрузке */
 .rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 80ms);
+  animation: rise 0.6s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(10px); }
 }
 
 .caret::after {
@@ -237,34 +235,259 @@ body {
   height: 1.05em;
   margin-left: 2px;
   vertical-align: -0.15em;
-  background: var(--warm);
+  background: var(--ice);
   animation: blink 1s steps(2) infinite;
 }
-@keyframes blink { 50% { opacity: 0; } }
+@keyframes blink {
+  50% { opacity: 0; }
+}
 
-@media (prefers-reduced-motion: reduce) {
-  .aurora span,
-  .text-gradient,
-  .glow-border::before,
-  .marquee-track,
-  .rise,
-  .caret::after {
-    animation: none !important;
-  }
-  .glass {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: var(--surface-2);
-  }
+/* Знак AI-юриста: хромовая сфера с ледяным бликом, без пульсаций */
+.ai-orb {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #dbe9f7 22%, #a8d5ff 48%, #3d5a7a 82%, #141b26 100%);
+  box-shadow: inset 0 -2px 6px rgb(8 15 30 / 0.45), 0 6px 18px -6px rgb(168 213 255 / 0.55);
 }
 
 .tabular {
   font-variant-numeric: tabular-nums;
 }
 
+/* ===== Взаимодействие ===== */
+:where(a, button, summary, select, [role="radio"], [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Отклик на нажатие сразу, на pointer-down */
+.press {
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Плавное раскрытие <details> (Chrome 131+) */
+details.smooth::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: block-size 280ms var(--ease-out), opacity 200ms ease, content-visibility 280ms allow-discrete;
+}
+details.smooth[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Ответ появляется секциями — короткий каскад */
+.reveal > * {
+  animation: reveal 420ms var(--ease-out) both;
+}
+.reveal > :nth-child(2) { animation-delay: 40ms; }
+.reveal > :nth-child(3) { animation-delay: 80ms; }
+.reveal > :nth-child(4) { animation-delay: 120ms; }
+.reveal > :nth-child(5) { animation-delay: 160ms; }
+.reveal > :nth-child(6) { animation-delay: 200ms; }
+.reveal > :nth-child(n + 7) { animation-delay: 240ms; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.menu-in {
+  transform-origin: bottom left;
+  animation: menu-in 180ms var(--ease-out) both;
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.96); }
+}
+
+.pop {
+  animation: pop 260ms var(--ease-out) both;
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+/* Переход между страницами: короткое проявление (template.tsx) */
+.page-in {
+  animation: page-in 420ms var(--ease-out) both;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* ===== Главная ===== */
+
+/* Заголовок проявляется построчно из-под маски */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.line-mask > span {
+  display: inline-block;
+  animation: line-up 1100ms var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i, 0) * 110ms);
+}
+@keyframes line-up {
+  from { transform: translateY(108%); }
+}
+.fade-up {
+  animation: rise 900ms var(--ease-out) both;
+  animation-delay: calc(500ms + var(--i, 0) * 90ms);
+}
+
+/* Хромированный контурный текст для крупных декоративных надписей */
+.outline-chrome {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(196 205 216 / 0.45);
+}
+.scope-light .outline-chrome {
+  -webkit-text-stroke: 1px rgb(8 15 30 / 0.16);
+}
+
+/* Тонкая сетка-чертёж на фоне секций */
+.blueprint {
+  background-image:
+    linear-gradient(to right, rgb(196 205 216 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(196 205 216 / 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.scope-light .blueprint,
+.scope-light.blueprint {
+  background-image:
+    linear-gradient(to right, rgb(8 15 30 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(8 15 30 / 0.05) 1px, transparent 1px);
+}
+
+/* Наклон карточки (координаты задаёт Tilt.tsx) */
+.tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 500ms var(--ease-out);
+  transform-style: preserve-3d;
+}
+.tilt[data-active] {
+  transition-duration: 120ms;
+}
+
+/* Scroll-driven анимации — только где браузер их поддерживает и движение разрешено */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sd-reveal {
+      animation: sd-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    @keyframes sd-reveal {
+      from { opacity: 0; transform: translateY(40px); }
+    }
+
+    .sd-image {
+      animation: sd-image linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    @keyframes sd-image {
+      from { clip-path: inset(18% 12% 18% 12% round 32px); transform: scale(1.12); }
+      to { clip-path: inset(0 0 0 0 round 24px); transform: scale(1); }
+    }
+
+    .sd-parallax {
+      animation: sd-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes sd-parallax {
+      from { transform: translateY(calc(var(--depth, 1) * 60px)); }
+      to { transform: translateY(calc(var(--depth, 1) * -60px)); }
+    }
+
+    .sd-drift {
+      animation: sd-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes sd-drift {
+      from { transform: translateX(calc(var(--dir, 1) * 8%)); }
+      to { transform: translateX(calc(var(--dir, 1) * -8%)); }
+    }
+
+    /* Карусель: центральная карточка крупнее, края уходят в глубину */
+    .depth-card {
+      animation: depth-card linear both;
+      animation-timeline: view(inline);
+    }
+    @keyframes depth-card {
+      0% { transform: perspective(1200px) rotateY(18deg) scale(0.84); opacity: 0.45; }
+      50% { transform: perspective(1200px) rotateY(0deg) scale(1); opacity: 1; }
+      100% { transform: perspective(1200px) rotateY(-18deg) scale(0.84); opacity: 0.45; }
+    }
+
+    /* Сцена демонстрации: шаги проявляются по мере прокрутки закреплённой секции */
+    .demo-stage {
+      view-timeline: --demo block;
+    }
+    .demo-step {
+      animation: demo-step linear both;
+      animation-timeline: --demo;
+      animation-range: contain calc(var(--from) * 1%) contain calc(var(--from) * 1% + 9%);
+    }
+    @keyframes demo-step {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); filter: blur(4px); }
+    }
+    .demo-progress {
+      transform-origin: left;
+      animation: demo-progress linear both;
+      animation-timeline: --demo;
+      animation-range: contain 0% contain 100%;
+    }
+    @keyframes demo-progress {
+      from { transform: scaleX(0); }
+    }
+  }
+}
+
+/* ===== Уменьшенное движение: всё декоративное выключено, остаётся смысл ===== */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .rise,
+  .caret::after,
+  .reveal > *,
+  .menu-in,
+  .pop,
+  .page-in,
+  .line-mask > span,
+  .fade-up {
+    animation: none !important;
+  }
+  .press:active:not(:disabled),
+  .tilt {
+    transform: none !important;
+  }
+  details.smooth::details-content {
+    transition: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface-2);
+  }
+}
+@media (prefers-contrast: more) {
+  :root,
+  .dark {
+    --border: rgb(127 140 160 / 0.6);
+  }
+}
+
 /* Печать документа: только лист, без интерфейса */
 @media print {
-  header, nav, .aurora, .no-print { display: none !important; }
+  header, nav, .no-print { display: none !important; }
   html, body { background: #fff !important; }
   main { padding: 0 !important; max-width: none !important; }
   .print-sheet { box-shadow: none !important; padding: 0 !important; }
@@ -276,37 +499,33 @@ body {
 .dark .zhkh-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9); }
 .zhkh-map .leaflet-control-attribution { font-size: 10px; }
 
-/* Заголовки — Unbounded (геометрический, с кириллицей и казахскими буквами) */
-h1 {
-  font-family: var(--font-unbounded), var(--font-inter), sans-serif;
-  letter-spacing: -0.02em;
+/* Слои ночного города: сдвиг от курсора (глубина --d) */
+.sky-layer {
+  transform: translate3d(calc(var(--px, 0) * var(--d, 1) * -14px), calc(var(--py, 0) * var(--d, 1) * -6px), 0);
+  transition: transform 700ms var(--ease-out);
 }
-
-/* Сцена hero: полночный градиент, одинаковый в обеих темах */
-.hero-stage {
-  background: radial-gradient(70% 60% at 50% 38%, var(--hero-from) 0%, var(--hero-mid) 45%, var(--hero-to) 100%);
-  color: #f5f7ff;
+/* Герой уходит при прокрутке: город и заголовок слегка поднимаются и гаснут */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-out {
+      animation: hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    @keyframes hero-out {
+      to { opacity: 0.25; transform: translateY(-8vh) scale(0.985); }
+    }
+  }
 }
-.glass-dark {
-  background: rgb(255 255 255 / 0.09);
-  border: 1px solid rgb(255 255 255 / 0.2);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
-}
-.glow-btn {
-  box-shadow: 0 0 0 6px rgb(47 107 255 / 0.18), 0 18px 50px -10px rgb(47 107 255 / 0.9);
-}
-.ai-orb {
-  border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, #dce8ff, #2f6bff 55%, #3b1f9e);
-  box-shadow: 0 0 26px rgb(47 107 255 / 0.85), inset 0 0 10px rgb(255 255 255 / 0.45);
-}
-
-/* Дом в hero: окна мерцают, кольцо медленно «дышит» */
-.windows-glow { animation: flicker 5s ease-in-out infinite; }
-.holo-ring { transform-origin: 210px 300px; animation: ring 7s ease-in-out infinite; }
-@keyframes flicker { 50% { opacity: 0.35; } }
-@keyframes ring { 50% { transform: scale(1.03, 1.08); opacity: 0.7; } }
 @media (prefers-reduced-motion: reduce) {
-  .windows-glow, .holo-ring { animation: none !important; }
+  .sky-layer { transform: none; transition: none; }
+}
+
+/* Демонстрация: высокая закреплённая сцена только там, где работают scroll-driven анимации */
+.demo-pin { position: relative; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-tall { height: 320vh; }
+    .demo-pin { position: sticky; top: 0; height: 100svh; }
+  }
 }

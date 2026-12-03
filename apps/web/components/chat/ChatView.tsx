@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AnswerCard } from "@/components/chat/AnswerCard";
 import { DocumentBuilder } from "@/components/chat/DocumentBuilder";
+import { HistoryRail } from "@/components/chat/HistoryRail";
 import { SourcesPanel } from "@/components/chat/SourcesPanel";
 import { apiGet } from "@/lib/api";
 import { partialSummary, streamChat, type Analysis, type Answer, type Edition, type Role, type Source, type Verification } from "@/lib/chat";
@@ -205,7 +206,7 @@ export function ChatView({ t, initialQ, role, initialCase }: { t: Dictionary; in
 
   const docCard = (dt: DocTurn) => (
     <div key={dt.id} id={`doc-${dt.id}`} className="rise flex scroll-mt-24 gap-3">
-      <span className="ai-orb mt-1 size-8 shrink-0" aria-hidden />
+      <span className="ai-orb mt-1 hidden size-8 shrink-0 sm:block" aria-hidden />
       <div className="glass min-w-0 flex-1 rounded-[24px] rounded-tl-md border border-warm/30 p-4 sm:p-5">
         <DocumentBuilder draftId={dt.id} t={c.doc} autofill={dt.autofill} onDeleted={() => {}} />
       </div>
@@ -213,7 +214,13 @@ export function ChatView({ t, initialQ, role, initialCase }: { t: Dictionary; in
   );
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[232px_minmax(0,1fr)_340px] xl:gap-8">
+      <div className="hidden xl:block">
+        <div className="sticky top-20">
+          <HistoryRail t={t} locale={locale} current={caseId} onNew={reset} />
+        </div>
+      </div>
+
       <div className="flex min-h-[calc(100dvh-9rem)] flex-col">
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
@@ -221,20 +228,20 @@ export function ChatView({ t, initialQ, role, initialCase }: { t: Dictionary; in
             <p className="mt-1 text-sm text-muted">{c.subtitle}</p>
           </div>
           {turns.length > 0 && (
-            <button type="button" onClick={reset} className="flex shrink-0 items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs hover:bg-surface-2">
+            <button type="button" onClick={reset} aria-label={c.newChat} className="press flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs hover:bg-surface-2">
               <Plus className="size-3.5" />
-              {c.newChat}
+              <span className="sr-only sm:not-sr-only">{c.newChat}</span>
             </button>
           )}
         </div>
 
         <div className="flex-1 space-y-6">
           {turns.length === 0 && (
-            <div className="glass rounded-[28px] p-6">
+            <div className="rise glass rounded-[28px] p-5 sm:p-6">
               <p className="font-medium">{c.emptyTitle}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {[...t.hero.chips, ...t.hero.examples.slice(0, 2)].map((q) => (
-                  <button key={q} type="button" onClick={() => send(q)} className="rounded-full border border-line px-3 py-1.5 text-left text-sm transition hover:border-warm/60">
+                  <button key={q} type="button" onClick={() => send(q)} className="press rounded-[18px] border border-line px-3.5 py-2 text-left text-sm hover:border-warm/60 hover:bg-warm/5">
                     {q}
                   </button>
                 ))}
@@ -252,10 +259,10 @@ export function ChatView({ t, initialQ, role, initialCase }: { t: Dictionary; in
                       {turn.replyTo}
                     </p>
                   )}
-                  <p className="whitespace-pre-line">{turn.q}</p>
+                  <p className="whitespace-pre-line [overflow-wrap:anywhere]">{turn.q}</p>
                 </div>
                 <div className="rise flex gap-3">
-                  <span className="ai-orb mt-1 size-8 shrink-0" aria-hidden />
+                  <span className="ai-orb mt-1 hidden size-8 shrink-0 sm:block" aria-hidden />
                   <div className="glass min-w-0 flex-1 rounded-[24px] rounded-tl-md p-4 sm:p-5">
                     {turn.answer && turn.verification && turn.mode ? (
                       <AnswerCard
@@ -292,16 +299,16 @@ export function ChatView({ t, initialQ, role, initialCase }: { t: Dictionary; in
                   </div>
                 </div>
                 {turn.answer && turn.sources.length > 0 && (
-                  <div className="pl-11 lg:hidden">
+                  <div className="sm:pl-11 lg:hidden">
                     <button type="button" onClick={() => setMobileSources((v) => (v === turn.id ? null : turn.id))}
                       aria-expanded={mobileSources === turn.id}
-                      className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-medium">
+                      className="press inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-medium hover:bg-surface-2">
                       <BookOpen className="size-3.5 text-warm" aria-hidden />
                       {c.sources} ({turn.sources.length})
-                      <ChevronDown className={clsx("size-3.5 transition", mobileSources === turn.id && "rotate-180")} aria-hidden />
+                      <ChevronDown className={clsx("size-3.5 transition-transform duration-300 ease-[var(--ease-out)]", mobileSources === turn.id && "rotate-180")} aria-hidden />
                     </button>
                     {mobileSources === turn.id && (
-                      <div className="mt-2">
+                      <div className="rise mt-2">
                         <SourcesPanel sources={turn.sources} cited={new Set(turn.answer.legal_basis.map((b) => b.chunk_id))}
                           focused={focused} t={c} />
                       </div>
@@ -323,7 +330,7 @@ export function ChatView({ t, initialQ, role, initialCase }: { t: Dictionary; in
             e.preventDefault();
             void send(text, replyTo);
           }}
-          className="glass glow-border sticky bottom-24 mt-6 rounded-[26px] p-2 shadow-[var(--shadow)] md:bottom-4"
+          className="glass sticky bottom-24 mt-6 rounded-[26px] p-2 shadow-[var(--shadow)] transition-[border-color] duration-200 focus-within:!border-ice/45 md:bottom-4"
         >
           {replyTo && (
             <div className="rise mx-1 mb-2 flex items-start gap-2 rounded-2xl border-l-[3px] border-warm bg-surface-2 px-3 py-2">
@@ -341,11 +348,11 @@ export function ChatView({ t, initialQ, role, initialCase }: { t: Dictionary; in
           <div className="flex items-end gap-2">
           <div className="relative">
             <button type="button" onClick={() => setDocMenu((v) => !v)} aria-expanded={docMenu} aria-label={c.doc.newDoc}
-              className="grid size-11 place-items-center rounded-full text-muted transition hover:bg-surface-2 hover:text-fg">
+              className="press grid size-11 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg">
               <FileText className="size-5" />
             </button>
             {docMenu && (
-              <div className="glass absolute bottom-14 left-0 z-20 w-72 rounded-[20px] p-2 shadow-[var(--shadow)]">
+              <div className="menu-in glass absolute bottom-14 left-0 z-20 w-72 max-w-[calc(100vw-3rem)] rounded-[20px] p-2 shadow-[var(--shadow)]">
                 <p className="px-2 pb-1 pt-1 text-xs font-medium text-muted">{c.doc.pick}</p>
                 {Object.entries(c.templates).map(([code, label]) => (
                   <button key={code} type="button" onClick={() => void startDoc(code, null)}
@@ -372,14 +379,14 @@ export function ChatView({ t, initialQ, role, initialCase }: { t: Dictionary; in
               }
             }}
             placeholder={replyTo ? c.replyPlaceholder : c.placeholder}
-            className="max-h-40 min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 text-[15px] outline-none [field-sizing:content] placeholder:text-muted"
+            className="max-h-40 min-h-11 min-w-0 flex-1 resize-none bg-transparent px-2 py-2.5 text-[15px] outline-none [field-sizing:content] placeholder:text-muted sm:px-3"
           />
           {busy ? (
-            <button type="button" onClick={() => abort.current?.abort()} aria-label={c.stop} className="grid size-11 place-items-center rounded-full bg-surface-2">
+            <button type="button" onClick={() => abort.current?.abort()} aria-label={c.stop} className="press grid size-11 place-items-center rounded-full bg-surface-2 hover:bg-surface">
               <Square className="size-4" />
             </button>
           ) : (
-            <button type="submit" aria-label={c.send} disabled={text.trim().length < 2} className="grid size-11 place-items-center rounded-full bg-accent text-accent-fg transition disabled:opacity-40">
+            <button type="submit" aria-label={c.send} disabled={text.trim().length < 2} className="press grid size-11 place-items-center rounded-full bg-accent text-accent-fg hover:brightness-110 disabled:opacity-40">
               <ArrowUp className="size-5" />
             </button>
           )}

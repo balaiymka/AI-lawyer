@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { TemplateGallery } from "@/components/documents/TemplateGallery";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
 export default async function DocumentsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -9,10 +10,7 @@ export default async function DocumentsPage({ params }: { params: Promise<{ loca
   const t = getDictionary(locale);
   return (
     <div className="space-y-8 pt-4">
-      <header>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t.docs.title}</h1>
-        <p className="mt-2 max-w-2xl text-muted">{t.docs.subtitle}</p>
-      </header>
+      <PageHeader eyebrow={t.brandSub} title={t.docs.title} subtitle={t.docs.subtitle} />
       <TemplateGallery t={t} locale={locale} />
     </div>
   );

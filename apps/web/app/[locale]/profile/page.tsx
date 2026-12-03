@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { PageHeader } from "@/components/layout/PageHeader";
 import { CasesList } from "@/components/profile/CasesList";
 import { getDictionary, isLocale } from "@/lib/i18n";
 
@@ -9,7 +10,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   const t = getDictionary(locale);
   return (
     <div className="mx-auto max-w-3xl space-y-6 pt-4">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t.profile.title}</h1>
+      <PageHeader eyebrow={t.brandSub} title={t.profile.title} />
       <CasesList t={t} locale={locale} />
     </div>
   );
